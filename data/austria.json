@@ -1,0 +1,77 @@
+{
+  "hourly": {
+    "Limpeza": 13,
+    "Programação": 23
+  },
+  "rent": {
+    "vienna": [
+      680,
+      850,
+      1100,
+      1600,
+      2350,
+      2600
+    ],
+    "city": [
+      350,
+      500,
+      450,
+      850,
+      1100,
+      1400
+    ],
+    "interior": [
+      300,
+      400,
+      450,
+      650,
+      900,
+      1100
+    ]
+  },
+  "utilities": [
+    80,
+    130,
+    180,
+    250,
+    315,
+    400
+  ],
+  "food": [
+    300,
+    120,
+    180,
+    250
+  ],
+  "phone": 20,
+  "internet": 32,
+  "personal": 190,
+  "health": 30,
+  "publicTransport": 60,
+  "car": 375,
+  "privateChildcare": 390,
+  "viennaMeal": 99.49,
+  "examples": [
+    [
+      "Salzburg",
+      33,
+      484
+    ],
+    [
+      "Linz",
+      48,
+      459
+    ],
+    [
+      "Graz",
+      51,
+      450
+    ],
+    [
+      "Leoben",
+      72,
+      392
+    ]
+  ],
+  "status": "Premissas acordadas, não médias oficiais; impostos e elegibilidade ainda não validados integralmente"
+}
