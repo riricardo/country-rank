@@ -1,0 +1,280 @@
+{
+  "updated": "2026-12-10",
+  "sources": {
+    "wage": {
+      "title": "Eurostat — minimum wages, July 2026",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Minimum_wage_statistics",
+      "period": "2026-07",
+      "unit": "EUR/month gross, annualised",
+      "note": "Values from July 2026 Eurostat series as reproduced by prices.eu.org/wages/; not a profession-specific salary."
+    },
+    "fiber": {
+      "title": "European Commission — FTTP coverage",
+      "url": "https://ec.europa.eu/info/law/better-regulation/api/download/090166e528039248",
+      "period": "2024",
+      "unit": "% households",
+      "note": "Approximate chart readings, not speed or overall internet quality."
+    },
+    "damp": {
+      "title": "Widmer & Duyne Barenstein, 2026 — EU-SILC housing defects",
+      "url": "https://gh.copernicus.org/articles/81/497/2026/",
+      "period": "2023",
+      "unit": "% population",
+      "note": "Leaks, damp or rot; not direct mould prevalence."
+    },
+    "hours": {
+      "title": "Eurostat — actual weekly hours",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Actual_and_usual_hours_of_work",
+      "period": "2025",
+      "unit": "hours/week",
+      "note": "Full-time and part-time combined; not contractual hours."
+    },
+    "unmet": {
+      "title": "OECD/EC — Health at a Glance Europe 2026, fig. 7.1",
+      "url": "https://health.ec.europa.eu/document/download/62c458ad-f0d6-4460-80be-c3b023473cab_en?filename=2026_healthatglance_rep_en.pdf",
+      "period": "2025 or nearest",
+      "unit": "% population",
+      "note": "Approximate chart readings; unmet medical needs due to cost, distance or waiting, not overall quality."
+    }
+  },
+  "countries": {
+    "DE": {
+      "wage": 2343,
+      "fiber": 36.5,
+      "damp": 16,
+      "hours": 33.9,
+      "unmet": null
+    },
+    "AT": {
+      "wage": null,
+      "fiber": 44.5,
+      "damp": 10.5,
+      "hours": 34,
+      "unmet": null
+    },
+    "BE": {
+      "wage": 2234,
+      "fiber": 30.5,
+      "damp": 14.5,
+      "hours": 34.3,
+      "unmet": null
+    },
+    "BG": {
+      "wage": 620,
+      "fiber": 90,
+      "damp": null,
+      "hours": 38.7,
+      "unmet": null
+    },
+    "CY": {
+      "wage": 1088,
+      "fiber": 89,
+      "damp": null,
+      "hours": 37.7,
+      "unmet": null
+    },
+    "HR": {
+      "wage": 1050,
+      "fiber": 75,
+      "damp": null,
+      "hours": 37.7,
+      "unmet": 2.1
+    },
+    "DK": {
+      "wage": null,
+      "fiber": 87,
+      "damp": 15,
+      "hours": 33.9,
+      "unmet": 3.6
+    },
+    "SK": {
+      "wage": 915,
+      "fiber": 67.5,
+      "damp": 10.5,
+      "hours": 37.6,
+      "unmet": null
+    },
+    "SI": {
+      "wage": 1482,
+      "fiber": 79.5,
+      "damp": null,
+      "hours": 38.3,
+      "unmet": 4.3
+    },
+    "ES": {
+      "wage": 1425,
+      "fiber": 94.5,
+      "damp": 23,
+      "hours": 36.3,
+      "unmet": 2.1
+    },
+    "EE": {
+      "wage": 946,
+      "fiber": 76,
+      "damp": null,
+      "hours": 36.2,
+      "unmet": 10
+    },
+    "FI": {
+      "wage": null,
+      "fiber": 68,
+      "damp": 5.3,
+      "hours": 34.7,
+      "unmet": 11.3
+    },
+    "FR": {
+      "wage": 1867,
+      "fiber": 87.5,
+      "damp": 21.1,
+      "hours": 35.6,
+      "unmet": 4.2
+    },
+    "GR": {
+      "wage": 1073,
+      "fiber": 46,
+      "damp": null,
+      "hours": 39.6,
+      "unmet": 20
+    },
+    "HU": {
+      "wage": 906,
+      "fiber": 79.5,
+      "damp": null,
+      "hours": 37.4,
+      "unmet": 2
+    },
+    "IE": {
+      "wage": 2391,
+      "fiber": 73,
+      "damp": 21.2,
+      "hours": 35.1,
+      "unmet": 5.5
+    },
+    "IT": {
+      "wage": null,
+      "fiber": 70.5,
+      "damp": 17.1,
+      "hours": 36.1,
+      "unmet": 4.5
+    },
+    "LV": {
+      "wage": 780,
+      "fiber": 61,
+      "damp": null,
+      "hours": 37.9,
+      "unmet": 10
+    },
+    "LT": {
+      "wage": 1153,
+      "fiber": 78,
+      "damp": null,
+      "hours": 38.4,
+      "unmet": 4.1
+    },
+    "LU": {
+      "wage": 2771,
+      "fiber": 81.5,
+      "damp": 18,
+      "hours": 35.7,
+      "unmet": 1.9
+    },
+    "MT": {
+      "wage": 994,
+      "fiber": 86,
+      "damp": null,
+      "hours": 37.5,
+      "unmet": null
+    },
+    "NL": {
+      "wage": 2338,
+      "fiber": 85,
+      "damp": 15.4,
+      "hours": 31.9,
+      "unmet": null
+    },
+    "PL": {
+      "wage": 1119,
+      "fiber": 77.5,
+      "damp": 5.7,
+      "hours": 38.7,
+      "unmet": 4
+    },
+    "PT": {
+      "wage": 1073,
+      "fiber": 93,
+      "damp": 29,
+      "hours": 37.4,
+      "unmet": 4
+    },
+    "CZ": {
+      "wage": 923,
+      "fiber": 40.5,
+      "damp": 8.5,
+      "hours": 37.5,
+      "unmet": null
+    },
+    "RO": {
+      "wage": 825,
+      "fiber": 95.5,
+      "damp": null,
+      "hours": 38.2,
+      "unmet": 7
+    },
+    "SE": {
+      "wage": null,
+      "fiber": 85.5,
+      "damp": 4.8,
+      "hours": 35.4,
+      "unmet": 3.6
+    },
+    "NO": {
+      "wage": null,
+      "fiber": null,
+      "damp": 5,
+      "hours": 33.9,
+      "unmet": null
+    },
+    "CH": {
+      "wage": null,
+      "fiber": null,
+      "damp": 8.6,
+      "hours": 35.9,
+      "unmet": null
+    },
+    "IS": {
+      "wage": null,
+      "fiber": null,
+      "damp": null,
+      "hours": null,
+      "unmet": null
+    },
+    "LI": {
+      "wage": null,
+      "fiber": null,
+      "damp": null,
+      "hours": null,
+      "unmet": null
+    },
+    "BR": {
+      "wage": null,
+      "fiber": null,
+      "damp": null,
+      "hours": null,
+      "unmet": null
+    },
+    "VN": {
+      "wage": null,
+      "fiber": null,
+      "damp": null,
+      "hours": null,
+      "unmet": null
+    },
+    "TH": {
+      "wage": null,
+      "fiber": null,
+      "damp": null,
+      "hours": null,
+      "unmet": null
+    }
+  }
+}
