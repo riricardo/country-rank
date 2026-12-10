@@ -21,24 +21,154 @@ const demo=(name)=>{let i=destinations.indexOf(name), wage=job=>({Regular:1,'Par
 let research=null;
 const countryCode=n=>["DE","AT","AT","BE","BG","CY","HR","DK","SK","SI","ES","EE","FI","FR","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","CZ","RO","SE","NO","CH","IS","LI","BR","BR","BR","VN","TH"][destinations.indexOf(n)];
 let austria=null;
+const cityCosts={
+  "AT": {
+    "city": "Vienna",
+    "rent1": 850,
+    "rent3": 1650,
+    "utilities": 265,
+    "phone": 20,
+    "internet": 30,
+    "transport": 65,
+    "childcare": 340,
+    "food": 300,
+    "gym": 40,
+    "date": "2026-12-08",
+    "basket": 184.92
+  },
+  "DE": {
+    "city": "Berlin",
+    "rent1": 965,
+    "rent3": 1880,
+    "utilities": 335,
+    "phone": 20,
+    "internet": 45,
+    "transport": 65,
+    "childcare": 135,
+    "food": 285,
+    "gym": 45,
+    "date": "2026-12-05",
+    "basket": 174.34
+  },
+  "SE": {
+    "city": "Stockholm",
+    "rent1": 925,
+    "rent3": 1575,
+    "utilities": 215,
+    "phone": 20,
+    "internet": 40,
+    "transport": 95,
+    "childcare": 140,
+    "food": 310,
+    "gym": 45,
+    "date": "2026-12-06",
+    "basket": 190.32
+  },
+  "NO": {
+    "city": "Oslo",
+    "rent1": 1480,
+    "rent3": 2200,
+    "utilities": 370,
+    "phone": 30,
+    "internet": 65,
+    "transport": 65,
+    "childcare": 210,
+    "food": 410,
+    "gym": 55,
+    "date": "2026-12-10",
+    "basket": 252.56
+  },
+  "DK": {
+    "city": "Copenhagen",
+    "rent1": 1370,
+    "rent3": 2200,
+    "utilities": 185,
+    "phone": 20,
+    "internet": 40,
+    "transport": 95,
+    "childcare": 945,
+    "food": 360,
+    "gym": 50,
+    "date": "2026-12-06",
+    "basket": 220.6
+  },
+  "CH": {
+    "city": "Zurich",
+    "rent1": 1935,
+    "rent3": 3590,
+    "utilities": 270,
+    "phone": 35,
+    "internet": 50,
+    "transport": 95,
+    "childcare": 2995,
+    "food": 595,
+    "gym": 80,
+    "date": "2026-12-05",
+    "basket": 366.29
+  },
+  "NL": {
+    "city": "Amsterdam",
+    "rent1": 1825,
+    "rent3": 2680,
+    "utilities": 280,
+    "phone": 20,
+    "internet": 45,
+    "transport": 105,
+    "childcare": 2415,
+    "food": 300,
+    "gym": 55,
+    "date": "2026-12-09",
+    "basket": 185.7
+  },
+  "FI": {
+    "city": "Helsinki",
+    "rent1": 815,
+    "rent3": 1405,
+    "utilities": 155,
+    "phone": 25,
+    "internet": 30,
+    "transport": 75,
+    "childcare": 485,
+    "food": 295,
+    "gym": 45,
+    "date": "2026-12-05",
+    "basket": 181.11
+  },
+  "IE": {
+    "city": "Dublin",
+    "rent1": 1975,
+    "rent3": 3020,
+    "utilities": 245,
+    "phone": 20,
+    "internet": 50,
+    "transport": 95,
+    "childcare": 1115,
+    "food": 270,
+    "gym": 55,
+    "date": "2026-12-05",
+    "basket": 165.21
+  }
+};
+function foodBudget(base,ages){return Math.round(base*(1+(p.adults-1)*.8+ages.reduce((t,x)=>t+(x<4?.4:x<13?.6:.85),0)) *100)/100;}
+function cityBudget(n){const c=cityCosts[countryCode(n)];if(!c)return {};const ages=Array.from({length:p.children},(_,i)=>p.ages[i]??2+i*3),f={food:foodBudget(c.food,ages)};if(p.housing==='Aluguel privado')f.rent=p.children?c.rent3:c.rent1;if(p.housing==='Aluguel privado')f.other=c.utilities+c.internet+c.phone*p.adults;if(p.transport==='Sem carro'||p.transport==='Automático')f.transport=c.transport*p.adults;if(!p.children||p.workers<p.adults||ages.every(x=>x>=6))f.childcare=0;else f.childcare=ages.filter(x=>x<6).length*c.childcare;if(!p.children)f.benefit=0;return f;}
 function austrianBudget(n){const a=austria;if(!a)return {};const ages=Array.from({length:p.children},(_,i)=>p.ages[i]??2+i*3), vienna=n.includes('Viena'), region=vienna?'vienna':'interior', idx=p.housing==='Compartilhada'?0:p.children>=3?4:p.children?3:2, rental=['Compartilhada','Aluguel privado'].includes(p.housing), f={};
 const workers=[[p.job,p.hours],[p.partnerJob,p.partnerHours]].slice(0,p.workers);
 if(workers.every(([j,h])=>h===0||a.hourly[j]!=null)){f.gross=workers.reduce((t,[j,h])=>t+(a.hourly[j]??0)*h*52*14/12/12,0)}
-f.food=p.adults*a.food[0]+ages.reduce((t,x)=>t+a.food[x<4?1:x<13?2:3],0);
-if(rental){f.rent=a.rent[region][idx];f.other=a.utilities[idx]+a.internet+a.phone*p.adults+a.personal*p.adults}
+f.food=foodBudget(a.food[0],ages);
+if(rental){f.rent=vienna&&p.housing==='Aluguel privado'?(p.children?cityCosts.AT.rent3:cityCosts.AT.rent1):a.rent[region][idx];f.other=(vienna&&p.housing==='Aluguel privado'?cityCosts.AT.utilities:a.utilities[idx])+(vienna?cityCosts.AT.internet:a.internet)+a.phone*p.adults+a.personal*p.adults}
 f.health=a.health*p.adults;
 const cars=p.transport==='Dois carros'?2:p.transport==='Um carro'?1:p.transport==='Sem carro'?0:vienna?0:1;
-f.transport=cars*a.car+(cars?0:p.adults*a.publicTransport);
-if(!p.children||p.workers<p.adults)f.childcare=0;else if(ages.every(x=>x>=6))f.childcare=0;else f.childcare=ages.filter(x=>x<6).length*a.privateChildcare;
+f.transport=cars*a.car+(cars?0:p.adults*(vienna?cityCosts.AT.transport:a.publicTransport));
+if(!p.children||p.workers<p.adults)f.childcare=0;else if(ages.every(x=>x>=6))f.childcare=0;else f.childcare=ages.filter(x=>x<6).length*(vienna?cityCosts.AT.childcare:a.privateChildcare);
 if(!p.children)f.benefit=0;
 return f}
-function realData(n){const raw=research?.countries?.[countryCode(n)]??{};return {raw,scores:{},financial:countryCode(n)==='AT'?austrianBudget(n):{},source:'Base preliminar — indicadores nacionais, ainda não validados para pontuação'}}
+function realData(n){const raw=research?.countries?.[countryCode(n)]??{};return {raw,scores:{},financial:countryCode(n)==='AT'?austrianBudget(n):cityBudget(n),source:'Base preliminar — indicadores nacionais, ainda não validados para pontuação'}}
 function data(n){return $('mode').value==='demo'?demo(n):$('mode').value==='custom'?records[n]?.[key()]??{}:realData(n)}
-function evidence(n){let extra=countryCode(n)==='AT'&&austria?'<h2>Premissas financeiras acordadas</h2><p>'+esc(austria.status)+'</p><p>Limpeza €13/h · Programação €23/h · 14 pagamentos equivalentes. Alimentação adulto €300 · celular €20 · internet €32.</p><p>Aluguéis observados (Rentola): '+austria.examples.map(x=>esc(x[0])+' '+x[1]+' m²: '+euro(x[2])).join(' · ')+'</p><p>Despesas: Numbeo e orçamento acordado. Creche privada €390; creche municipal de Viena sujeita a vaga e elegibilidade. Impostos e benefícios pendentes de implementação.</p>':'';let raw=research?.countries?.[countryCode(n)]??{};return extra+'<h2>Indicadores pesquisados</h2><p class="muted">Dados nacionais preliminares. Não equivalem a notas gerais nem a orçamento familiar. Valores ainda precisam de conferência nas fontes.</p><table>'+Object.entries(research?.sources??{}).map(([k,v])=>'<tr><td><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.title)+'</a><br><small>'+esc(v.period)+' · '+esc(v.note)+'</small></td><td>'+(raw[k]==null?'—':esc(raw[k])+' '+esc(v.unit))+'</td></tr>').join('')+'</table>'}
+function evidence(n){const c=cityCosts[countryCode(n)];const cityEvidence=c&&!n.includes('interior')?'<h2>Orçamento de referência — '+esc(c.city)+'</h2><p><a href="https://www.numbeo.com/cost-of-living/in/'+esc(c.city)+'" target="_blank" rel="noopener">Numbeo</a> · '+esc(c.date)+' · valores arredondados em euros, fornecidos pelo usuário. Não são médias nacionais.</p><p>Aluguel fora do centro: 1 quarto '+euro(c.rent1)+' · 3 quartos '+euro(c.rent3)+' · contas (85 m²) '+euro(c.utilities)+' · celular '+euro(c.phone)+' · internet '+euro(c.internet)+' · transporte '+euro(c.transport)+' · creche privada '+euro(c.childcare)+' · academia '+euro(c.gym)+'</p><p>Alimentação: '+euro(c.food)+' por adulto de referência; cesta parcial '+euro(c.basket)+'; extrapolação a partir de Viena. Segundo adulto 80%; filhos 40%, 60% ou 85% conforme idade. Creche sem subsídios; saúde, impostos, salários e demais despesas ainda não validados. Orçamento parcial, não poupança final.</p>':'';let extra=countryCode(n)==='AT'&&austria?'<h2>Premissas financeiras acordadas</h2><p>'+esc(austria.status)+'</p><p>Limpeza €13/h · Programação €23/h · 14 pagamentos equivalentes. Alimentação adulto €300 · celular €20 · internet €30 em Viena; €32 no interior.</p><p>Aluguéis observados (Rentola): '+austria.examples.map(x=>esc(x[0])+' '+x[1]+' m²: '+euro(x[2])).join(' · ')+'</p><p>Despesas: Numbeo e orçamento acordado. Creche privada €340 em Viena; €390 no interior; creche municipal de Viena sujeita a vaga e elegibilidade. Impostos e benefícios pendentes de implementação.</p>':'';let raw=research?.countries?.[countryCode(n)]??{};return cityEvidence+extra+'<h2>Indicadores pesquisados</h2><p class="muted">Dados nacionais preliminares. Não equivalem a notas gerais nem a orçamento familiar. Valores ainda precisam de conferência nas fontes.</p><table>'+Object.entries(research?.sources??{}).map(([k,v])=>'<tr><td><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.title)+'</a><br><small>'+esc(v.period)+' · '+esc(v.note)+'</small></td><td>'+(raw[k]==null?'—':esc(raw[k])+' '+esc(v.unit))+'</td></tr>').join('')+'</table>'}
 
 function viability(d){let f=d.financial??{}, b=balance(d);if(!['gross','tax','social','benefit','rent','food'].every(k=>Number.isFinite(f[k])))return {level:-1,label:'Dados insuficientes',basic:null};let basic=f.gross-f.tax-f.social+f.benefit-f.rent-f.food;return {basic,level:basic<0?0:b===null?-1:b<0?1:b<p.target?2:3,label:basic<0?'Inviável':b===null?'Dados insuficientes':b<0?'Insuficiente':b<p.target?'Viável':'Confortável'}}
 function result(n){let d=data(n), b=balance(d), sum=0,w=0,total=0;let scores={...d.scores,fin:b===null?null:Math.max(0,Math.min(100,p.target===0?(b>=0?100:0):b/p.target*100))};for(const k in criteria){let v=weights[k]??0;total+=v;if(Number.isFinite(scores[k])){sum+=scores[k]*v;w+=v}}return {n,d,b,scores,v:viability(d),coverage:total?w/total:0,score:w?sum/w:null,eligible:!p.legal||easyResidence(n)||d.legal==='yes'}}
-function render(){store('cr-profile',p);store('cr-weights',weights);let rows=destinations.map(result).filter(r=>!p.legal||easyResidence(r.n)||r.d.legal==='yes').sort((a,b)=>(b.eligible-a.eligible)||(b.v.level-a.v.level)||((b.coverage===1)-(a.coverage===1))||((b.score??-1)-(a.score??-1)));$('summary').textContent=p.adults+' adulto(s) · '+p.workers+' trabalhando · '+p.children+' filho(s)';$('notice').textContent=$('mode').value==='demo'?'Dados fictícios. Residência: filtro preliminar por cidadania; Tailândia e Vietnã exigem verificação.':$('mode').value==='real'?'Base de pesquisa preliminar. Clique no destino para consultar indicadores e fontes. Áustria: orçamento parcial recalculado conforme perfil; impostos e benefícios ainda pendentes.':'Dados personalizados deste navegador.';$('rank').innerHTML=rows.map((r,i)=>'<button type="button" class="entry" data-destination="'+esc(r.n)+'"><span>'+(r.eligible&&r.coverage===1?i+1:'—')+'</span><div><strong>'+flag(r.n)+' '+esc(r.n)+'</strong><small>'+(!r.eligible?'Elegibilidade não confirmada · ':'')+'Sobra '+euro(r.b)+' · Líquido '+euro(['gross','tax','social'].every(k=>Number.isFinite(r.d.financial?.[k]))?r.d.financial.gross-r.d.financial.tax-r.d.financial.social:null)+' · Benefícios '+euro(r.d.financial?.benefit)+' · Cobertura '+Math.round(r.coverage*100)+'%</small><small class="viability level-'+r.v.level+'">'+r.v.label+' · Após moradia e alimentação: '+euro(r.v.basic)+'</small><div class="bar"><i style="width:'+(r.score??0)+'%"></i></div></div><div class="score">'+(r.score==null?'—':r.score.toFixed(1))+'</div></button>').join('');let a=result($('compareA').value),b=result($('compareB').value);if($('mode').value==='real'){$('comparison').innerHTML='<h2>'+esc(a.n)+'</h2>'+evidence(a.n)+'<h2>'+esc(b.n)+'</h2>'+evidence(b.n);return}$('comparison').innerHTML='<table><tr><th>Indicador</th><th>'+flag(a.n)+' '+esc(a.n)+'</th><th>'+flag(b.n)+' '+esc(b.n)+'</th></tr><tr><td>Sobra mensal</td><td>'+euro(a.b)+'</td><td>'+euro(b.b)+'</td></tr>'+Object.entries(criteria).map(([k,l])=>'<tr><td>'+l+'</td><td>'+(a.scores[k]?.toFixed(1)??'—')+'</td><td>'+(b.scores[k]?.toFixed(1)??'—')+'</td></tr>').join('')+'</table>'}
+function render(){store('cr-profile',p);store('cr-weights',weights);let rows=destinations.map(result).filter(r=>!p.legal||easyResidence(r.n)||r.d.legal==='yes').sort((a,b)=>(b.eligible-a.eligible)||(b.v.level-a.v.level)||((b.coverage===1)-(a.coverage===1))||((b.score??-1)-(a.score??-1)));$('summary').textContent=p.adults+' adulto(s) · '+p.workers+' trabalhando · '+p.children+' filho(s)';$('notice').textContent=$('mode').value==='demo'?'Dados fictícios. Residência: filtro preliminar por cidadania; Tailândia e Vietnã exigem verificação.':$('mode').value==='real'?'Base de pesquisa preliminar. Clique no destino para consultar indicadores e fontes. Nove cidades: orçamento parcial recalculado conforme perfil; salários, impostos, saúde e benefícios ainda pendentes de validação.':'Dados personalizados deste navegador.';$('rank').innerHTML=rows.map((r,i)=>'<button type="button" class="entry" data-destination="'+esc(r.n)+'"><span>'+(r.eligible&&r.coverage===1?i+1:'—')+'</span><div><strong>'+flag(r.n)+' '+esc(r.n)+'</strong><small>'+(!r.eligible?'Elegibilidade não confirmada · ':'')+'Sobra '+euro(r.b)+' · Líquido '+euro(['gross','tax','social'].every(k=>Number.isFinite(r.d.financial?.[k]))?r.d.financial.gross-r.d.financial.tax-r.d.financial.social:null)+' · Benefícios '+euro(r.d.financial?.benefit)+' · Cobertura '+Math.round(r.coverage*100)+'%</small><small class="viability level-'+r.v.level+'">'+r.v.label+' · Após moradia e alimentação: '+euro(r.v.basic)+'</small><div class="bar"><i style="width:'+(r.score??0)+'%"></i></div></div><div class="score">'+(r.score==null?'—':r.score.toFixed(1))+'</div></button>').join('');let a=result($('compareA').value),b=result($('compareB').value);if($('mode').value==='real'){$('comparison').innerHTML='<h2>'+esc(a.n)+'</h2>'+evidence(a.n)+'<h2>'+esc(b.n)+'</h2>'+evidence(b.n);return}$('comparison').innerHTML='<table><tr><th>Indicador</th><th>'+flag(a.n)+' '+esc(a.n)+'</th><th>'+flag(b.n)+' '+esc(b.n)+'</th></tr><tr><td>Sobra mensal</td><td>'+euro(a.b)+'</td><td>'+euro(b.b)+'</td></tr>'+Object.entries(criteria).map(([k,l])=>'<tr><td>'+l+'</td><td>'+(a.scores[k]?.toFixed(1)??'—')+'</td><td>'+(b.scores[k]?.toFixed(1)??'—')+'</td></tr>').join('')+'</table>'}
 function editor(){let d=records[$('editor').value]?.[key()]??{};$('fields').innerHTML='<div class="grid">'+Object.entries(financial).map(([k,l])=>'<label>'+l+' (€)<input type="number" min="0" step="0.01" data-f="'+k+'" value="'+(d.financial?.[k]??'')+'"></label>').join('')+Object.entries(criteria).filter(([k])=>k!=='fin').map(([k,l])=>'<label>'+l+' (0–100)<input type="number" min="0" max="100" data-s="'+k+'" value="'+(d.scores?.[k]??'')+'"></label>').join('')+'</div><label>Elegibilidade legal<select id="legal">'+options(['unknown','yes','no'],d.legal??'unknown')+'</select></label><label>Fonte, data e observações<input id="source" value="'+esc(d.source??'')+'"></label>'}
 $('profile').addEventListener('change',e=>{let t=e.target,k=t.dataset.p;if(t.dataset.multi){let m=t.dataset.multi;p[m]=[...$('profile').querySelectorAll('[data-multi="'+m+'"]:checked')].map(x=>x.value).join(', ');editor();render();return}if(k){p[k]=t.type==='checkbox'?t.checked:typeof defaults[k]==='number'?Number(t.value):t.value;if(k==='job'&&p.job==='Part-time')p.hours=20;if(k==='partnerJob'&&p.partnerJob==='Part-time')p.partnerHours=20;p.workers=Math.min(p.adults,p.workers);p.ages=Array.from({length:p.children},(_,i)=>p.ages[i]??(2+i*3))}else if(t.dataset.age!==undefined)p.ages[+t.dataset.age]=Number(t.value);profile();editor();render()});
 $('weights').innerHTML=Object.entries(criteria).map(([k,l])=>'<label>'+l+'<output id="w-'+k+'">'+(weights[k]??7)+'</output><input type="range" min="0" max="10" value="'+(weights[k]??7)+'" data-w="'+k+'"></label>').join('');$('weights').oninput=e=>{let k=e.target.dataset.w;if(k){weights[k]=+e.target.value;$('w-'+k).value=weights[k];render()}};
